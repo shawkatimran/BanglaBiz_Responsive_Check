@@ -6,11 +6,6 @@ import { test, expect } from '../src/fixtures/test-fixtures';
  */
 
 test.describe('Responsive Button and Interactive Elements', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-    await homePage.waitForPageLoad();
-  });
-
   test('should have properly sized touch targets for mobile devices', async ({
     homePage,
     responsiveHelper,
@@ -81,10 +76,6 @@ test.describe('Responsive Button and Interactive Elements', () => {
 });
 
 test.describe('Responsive Touch and Gesture Support', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-  });
-
   test('should support touch interactions on mobile devices', async ({ page, responsiveHelper }) => {
     const dimensions = responsiveHelper.getViewportDimensions();
     const isMobile = dimensions.deviceType.includes('Mobile') || dimensions.deviceType === 'Tablet';
@@ -131,10 +122,6 @@ test.describe('Responsive Touch and Gesture Support', () => {
 });
 
 test.describe('Responsive Keyboard Navigation', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-  });
-
   test('should support keyboard navigation with proper focus indicators', async ({ page }) => {
     // Tab to first focusable element
     await page.keyboard.press('Tab');

@@ -6,11 +6,6 @@ import { test, expect } from '../src/fixtures/test-fixtures';
  */
 
 test.describe('Responsive CSS and Media Queries', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-    await homePage.waitForPageLoad();
-  });
-
   test('should have CSS media queries defined for responsiveness', async ({ responsiveHelper }) => {
     const mediaQueries = await responsiveHelper.checkMediaQueries();
 
@@ -60,11 +55,6 @@ test.describe('Responsive CSS and Media Queries', () => {
 });
 
 test.describe('Responsive Image Handling', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-    await homePage.waitForPageLoad();
-  });
-
   test('should implement responsive images with srcset', async ({ responsiveHelper }) => {
     const imageStats = await responsiveHelper.checkResponsiveImages();
 
@@ -107,11 +97,6 @@ test.describe('Responsive Image Handling', () => {
 });
 
 test.describe('Responsive Typography', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-    await homePage.waitForPageLoad();
-  });
-
   test('should have font loading strategy defined', async ({ responsiveHelper }) => {
     const fontConfig = await responsiveHelper.checkFontLoading();
 
@@ -179,10 +164,6 @@ test.describe('Responsive Typography', () => {
 });
 
 test.describe('Responsive Layout Stability', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-  });
-
   test('should not have excessive layout shifts', async ({ responsiveHelper }) => {
     const cls = await responsiveHelper.measureLayoutShift();
     console.log(`Cumulative Layout Shift: ${cls.toFixed(3)}`);

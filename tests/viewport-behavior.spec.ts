@@ -6,11 +6,6 @@ import { test, expect } from '../src/fixtures/test-fixtures';
  */
 
 test.describe('Responsive Viewport Behavior', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-    await homePage.waitForPageLoad();
-  });
-
   test('should correctly identify viewport size', async ({ page, responsiveHelper }) => {
     const dimensions = responsiveHelper.getViewportDimensions();
 
@@ -97,10 +92,6 @@ test.describe('Responsive Viewport Behavior', () => {
 });
 
 test.describe('Responsive Mobile Optimizations', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-  });
-
   test('should have mobile viewport meta tag on mobile devices', async ({
     page,
     responsiveHelper,
@@ -166,10 +157,6 @@ test.describe('Responsive Mobile Optimizations', () => {
 });
 
 test.describe('Responsive Element Visibility', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-  });
-
   test('should show all critical content on all viewports', async ({ page, responsiveHelper }) => {
     const dimensions = responsiveHelper.getViewportDimensions();
 
@@ -226,10 +213,6 @@ test.describe('Responsive Element Visibility', () => {
 });
 
 test.describe('Responsive Scrolling Behavior', () => {
-  test.beforeEach(async ({ homePage }) => {
-    await homePage.navigateToHome();
-  });
-
   test('should allow smooth scrolling without horizontal scroll', async ({ page, responsiveHelper }) => {
     const viewport = responsiveHelper.getViewportDimensions();
 

@@ -6,18 +6,6 @@ import { test, expect } from '../src/fixtures/test-fixtures';
  */
 
 test.describe('Responsive Layout Tests', () => {
-  test.beforeEach(async ({ homePage }, testInfo) => {
-    try {
-      await homePage.navigateToHome();
-      await homePage.waitForPageLoad();
-    } catch (err) {
-      // Mark the test as skipped when setup fails (non-critical setup issue)
-      // This will surface as Skipped in Playwright reports instead of Failed.
-      console.warn('Layout beforeEach setup failed, skipping test:', err);
-      testInfo.skip(`Setup failed: ${err?.message ?? String(err)}`);
-    }
-  });
-
   test('should load home page successfully on all viewports', async ({ homePage, responsiveHelper }) => {
     const isLoaded = await homePage.isHomePageLoaded();
     expect(isLoaded).toBe(true);
@@ -91,16 +79,6 @@ test.describe('Responsive Layout Tests', () => {
 });
 
 test.describe('Responsive Content Tests', () => {
-  test.beforeEach(async ({ homePage }, testInfo) => {
-    try {
-      await homePage.navigateToHome();
-      await homePage.waitForPageLoad();
-    } catch (err) {
-      console.warn('Content beforeEach setup failed, skipping test:', err);
-      testInfo.skip(`Setup failed: ${err?.message ?? String(err)}`);
-    }
-  });
-
   test('should display all page sections correctly', async ({ homePage }) => {
     const sections = await homePage.getAllSections();
     expect(sections.length).toBeGreaterThan(0);

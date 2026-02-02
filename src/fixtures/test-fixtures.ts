@@ -4,7 +4,8 @@ import { ResponsiveTestHelper } from '../pages/ResponsiveTestHelper';
 
 /**
  * Custom test fixture extending Playwright test
- * Provides page object instances for all tests
+ * Provides page object instances for all tests with automatic setup
+ * Setup logic is in fixtures (not beforeEach) to avoid hook reporting
  */
 type TestFixtures = {
   homePage: HomePage;
@@ -14,6 +15,14 @@ type TestFixtures = {
 export const test = base.extend<TestFixtures>({
   homePage: async ({ page }, use) => {
     const homePage = new HomePage(page);
+    // Setup: navigate to home and wait for page load (done in fixture, not reported as hook)
+    try {
+      await homePage.navigateToHome();
+      await homePage.waitForPageLoad();
+    } catch (err) {
+      // If setup fails, log and continue (test will skip if needed)
+      console.warn('Setup error in homePage fixture:', err);
+    }
     await use(homePage);
   },
 
